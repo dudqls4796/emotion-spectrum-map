@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Trail - Emotion Analysis AI</title>
+  <meta name="description" content="OpenAI를 연동한 미래지향적 감성 분석 서비스">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Input Panel -->
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="tagline">감정 스펙트럼 맵</p>
+      </div>
+
+      <div class="input-section">
+        <label for="text-input" class="section-label">분석 대상</label>
+        <textarea 
+          id="text-input" 
+          placeholder="감성을 분석할 텍스트를 입력하세요..." 
+          maxlength="1000"
+        ></textarea>
+        <div class="textarea-footer">
+          <span id="char-count">0 / 1000</span>
+        </div>
+        <button id="analyze-btn" class="btn">
+          <span class="btn-text">분석 실행</span>
+          <span class="loader hidden"></span>
+        </button>
+      </div>
+
+      <div class="info-section">
+        <p>본 서비스는 OpenAI API를 활용하여 텍스트의 감성을 긍정, 중립, 부정으로 분석하고 저장합니다.</p>
+      </div>
+    </aside>
+
+    <!-- Main Star Map Area -->
+    <main class="viewport">
+      <!-- Centered Star Map -->
+      <div class="star-map-container">
+        <!-- Orbiting Rings -->
+        <div class="orbit ring-outer"></div>
+        <div class="orbit ring-middle"></div>
+        <div class="orbit ring-inner"></div>
+
+        <!-- Central Spectral Orb -->
+        <div id="spectral-orb" class="orb neutral">
+          <div class="orb-inner">
+            <span id="sentiment-icon" class="orb-icon">✦</span>
+            <span id="sentiment-text" class="orb-title">대기 중</span>
+            <span id="confidence-val" class="orb-value">- %</span>
+          </div>
+        </div>
+
+        <!-- Constellation Dots (Visual decoration) -->
+        <div class="star dot-1"></div>
+        <div class="star dot-2"></div>
+        <div class="star dot-3"></div>
+        <div class="star dot-4"></div>
+      </div>
+
+      <!-- Result Card & Error messages -->
+      <div class="result-details">
+        <div id="error-message" class="error-card hidden"></div>
+        <div id="result-card" class="result-card hidden">
+          <div class="result-header">
+            <span class="label">분석 이유</span>
+            <span id="badge-sentiment" class="badge">대기 중</span>
+          </div>
+          <p id="reason-text" class="reason">텍스트를 입력하고 분석을 실행해 주세요.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
