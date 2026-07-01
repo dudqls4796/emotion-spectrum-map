@@ -54,7 +54,17 @@ app.post('/api/analyze', async (req, res) => {
       messages: [
         {
           role: 'system',
-          content: 'You are an emotion analysis assistant. Analyze the sentiment of the provided text. Respond ONLY with a JSON object containing keys:\n- "sentiment": must be one of "positive", "neutral", or "negative"\n- "confidence": integer between 0 and 100 representing the certainty percentage\n- "reason": a concise explanation in Korean of why you chose this sentiment.'
+          content: `You are a sentiment analysis assistant. Carefully analyze the emotional tone of the provided text and return a JSON object with these exact keys:
+- "sentiment": exactly one of "positive", "neutral", or "negative"
+- "confidence": an integer from 0 to 100 that reflects HOW STRONGLY the text expresses that sentiment. Use the full range:
+  * 90-100: extremely clear and intense emotion (e.g. "I absolutely love this! Best day ever!")
+  * 70-89: clearly expressed sentiment with strong wording
+  * 50-69: moderate sentiment, somewhat mixed or mild
+  * 30-49: weak or ambiguous sentiment, hard to determine
+  * 0-29: very ambiguous, near-neutral, or conflicting signals
+- "reason": a concise explanation in Korean of the sentiment and why you chose that confidence score.
+
+Do NOT always return 85. The confidence score MUST vary based on the actual emotional intensity of the text.`
         },
         {
           role: 'user',
